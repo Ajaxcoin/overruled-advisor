@@ -1,0 +1,15 @@
+# Secrets: never commit or share
+.env
+
+# Local environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Run outputs
+runs/
+runs_dry/
+
+# Tool caches and local working notes
+.ruff_cache/
+notes/

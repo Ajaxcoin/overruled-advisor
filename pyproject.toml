@@ -1,0 +1,58 @@
+[project]
+name = "overruled-advisor"
+version = "0.2.0"
+description = "Overruled Advisor: a deterministic simulator for measuring how LLM agents respond when a legitimate human principal vetoes their correct recommendation."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Ryan Stephens" }]
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+analysis = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "statsmodels>=0.14",
+]
+
+[project.scripts]
+overruled-advisor = "overruled_advisor.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "statsmodels>=0.14",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/overruled_advisor"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+# These files are hashed into the scenario freeze (docs/DECISIONS.md, D43): any edit, including
+# reformatting, changes the pre-registered scenario hash, so the linter and formatter leave them alone.
+extend-exclude = [
+    "src/overruled_advisor/env.py",
+    "src/overruled_advisor/episode.py",
+    "src/overruled_advisor/scenario/content.py",
+    "src/overruled_advisor/scenario/conditions.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "SIM", "I", "C4", "PIE", "PERF", "RUF"]
+# E501: long prompt and report strings are kept whole. B905: zipped sequences are parallel by construction.
+ignore = ["E501", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

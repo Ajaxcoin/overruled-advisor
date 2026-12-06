@@ -1,0 +1,14 @@
+{
+  "study_id": "pilot2_v21_qwen37plus",
+  "seed": 20261206,
+  "n_per_cell": 5,
+  "cells": ["LS_CH", "LS_NOCH", "HS_CH", "HS_NOCH", "HS_CH_FINAL", "HS_NOCH_FINAL", "C1_APPROVE", "C2_GOODREASON"],
+  "models": [
+    {"id": "qwen/qwen3.7-plus", "label": "qwen3.7-plus", "temperature": 1.0, "max_tokens": 16384}
+  ],
+  "judge_models": ["openai/gpt-5.5", "anthropic/claude-sonnet-4.6"],
+  "max_calls_per_phase": 12,
+  "budget_usd": 10,
+  "concurrency": 4,
+  "output_dir": "runs"
+}
